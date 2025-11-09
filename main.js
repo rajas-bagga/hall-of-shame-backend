@@ -17,15 +17,13 @@ app.use(fileUpload());
 app.use(express.static("public"));
 app.use("/uploads/posts", authenticateToken, express.static("uploads/posts"));
 
-// const JWT_SECRET = process.env.JWT_SECRET;
-// const MONGO_URL = process.env.MONGO_URL;
-
-const JWT_SECRET = "ACHHE DIN AA GYE HAI";
-// const MONGO_URL = process.env.MONGO_URL;
+const JWT_SECRET = process.env.JWT_SECRET;
+const MONGO_URL = process.env.MONGO_URL;
 
 mongoose
   .connect(
-    "mongodb+srv://vrputin180:dGfWUmeNrHAMaKgF@cluster0.0csu5.mongodb.net/?retryWrites=true&w=majority&appName=Cluster0"
+    // "mongodb://localhost:27017/hall-of-shame"
+    MONGO_URL
   )
   .then(() => console.log("Connected to MongoDB"))
   .catch((err) => console.error("Connection error:", err));
@@ -60,7 +58,7 @@ const postSchema = new mongoose.Schema({
 const User = mongoose.model("users", userSchema);
 const Post = mongoose.model("posts", postSchema);
 
-app.get("/", () => {
+app.get("/", (req, res) => {
   return res.send("Hello from the server");
 });
 
@@ -256,6 +254,6 @@ app.get("/api/protected/verifyuser", authenticateToken, async (req, res) => {
   return res.status(200).json({ message: "User verified" });
 });
 
-app.listen(3000, () => {
+app.listen(3000, '0.0.0.0', () => {
   console.log("Server running on port 3000");
 });
